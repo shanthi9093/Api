@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flipkart API</title>
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0a0a0b;
+      margin: 0;
+      padding: 20px;
+    }
+ 
+    h1 {
+      text-align: center;
+      color: #ca540b;
+    }
+ 
+    .product-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+ 
+    .product-card {
+      background: #ede9e9;
+      border: double;
+      border-color: #d72e2e;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+ 
+    .product-card:hover {
+      transform: scale(1.03);
+       border: 2px solid rgb(6, 199, 35);
+    }
+
+    .product-card:active{
+       background-color: aquamarine;
+    }
+ 
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+    }
+ 
+    .product-title {
+      font-size: 18px;
+      margin: 10px 0;
+      height: 40px;
+      overflow: hidden;
+    }
+ 
+    .price {
+      font-size: 25px;
+      color: #2b0374;
+      font-weight: bold;
+    }
+ 
+    .btn {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #d72e2e;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+</style>
+</head>
+<body>
+
+  <h1>Flipkart Products</h1>
+
+  <div class="product-container" id="products"></div>
+
+  <script>
+    fetch('https://fakestoreapi.com/products')
+      .then(response => response.json())
+      .then(data => {
+        let output = "";
+        data.forEach(product => {
+          output += `
+            <div class="product-card">
+              <img src="${product.image}" alt="${product.title}">
+              <div class="product-title">${product.title}</div>
+              <div class="price">₹ ${product.price * 80}</div>
+              <button class="btn"onclick="addToCart('${product.title}')">Add to Cart</button>
+            </div>
+          `;
+        });
+        document.getElementById("products").innerHTML = output;
+      })
+      .catch(error => console.log("Error:", error));
+       function addToCart(itemName) {
+          alert(itemName + " added to cart!");
+      }
+  </script>
+
+</body>
+
+</html>
